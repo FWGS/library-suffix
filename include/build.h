@@ -47,6 +47,7 @@ Then you can use another oneliner to query all variables:
   $ grep '^#undef XASH' build.h | awk '{ print $2 }'
 */
 
+#undef XASH_3DS
 #undef XASH_64BIT
 #undef XASH_AMD64
 #undef XASH_ANDROID
@@ -142,6 +143,8 @@ Then you can use another oneliner to query all variables:
 		#define XASH_NSWITCH 1
 	#elif defined __vita__
 		#define XASH_PSVITA 1
+	#elif defined __3DS__
+		#define XASH_3DS 1
 	#elif defined __wasi__
 		#define XASH_WASI 1
 	#elif defined __sun__
@@ -158,7 +161,7 @@ Then you can use another oneliner to query all variables:
 // but we still need XASH_MOBILE_PLATFORM for the engine.
 // So this macro is defined entirely in build-system: see main wscript
 // HLSDK/PrimeXT/other SDKs users note: you may ignore this macro
-#if ( XASH_ANDROID && !XASH_TERMUX ) || XASH_IOS || XASH_NSWITCH || XASH_PSVITA || XASH_SAILFISH
+#if ( XASH_ANDROID && !XASH_TERMUX ) || XASH_IOS || XASH_NSWITCH || XASH_PSVITA || XASH_3DS || XASH_SAILFISH
 	#define XASH_MOBILE_PLATFORM 1
 #endif
 

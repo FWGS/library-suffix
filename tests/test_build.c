@@ -25,6 +25,7 @@ static struct
 { PLATFORM_WASI,          "wasi" },
 { PLATFORM_HURD,          "hurd" },
 { PLATFORM_PS4,           "ps4" },
+{ PLATFORM_3DS,           "3ds" },
 };
 
 static struct
@@ -64,17 +65,13 @@ static struct
 { ARCHITECTURE_ARM, 0 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 1, "arm64" },
 { ARCHITECTURE_ARM, 0,                   ENDIANNESS_LITTLE, 1, "arm64" },
 
-// ARMv6 and below don't care about hardfp bit
-{ ARCHITECTURE_ARM, 4 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv4l" },
+// ARM in 32-bit mode, hardfp bit is important
+{ ARCHITECTURE_ARM, 4 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv4hf" },
 { ARCHITECTURE_ARM, 4,                   ENDIANNESS_LITTLE, 0, "armv4l" },
-{ ARCHITECTURE_ARM, 5 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv5l" },
+{ ARCHITECTURE_ARM, 5 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv5hf" },
 { ARCHITECTURE_ARM, 5,                   ENDIANNESS_LITTLE, 0, "armv5l" },
-{ ARCHITECTURE_ARM, 6 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv6l" },
+{ ARCHITECTURE_ARM, 6 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv6hf" },
 { ARCHITECTURE_ARM, 6,                   ENDIANNESS_LITTLE, 0, "armv6l" },
-{ ARCHITECTURE_ARM, 6 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv6l" },
-{ ARCHITECTURE_ARM, 6,                   ENDIANNESS_LITTLE, 0, "armv6l" },
-
-// ARMv7 and ARMv8 in 32-bit mode, hardfp bit is important
 { ARCHITECTURE_ARM, 7 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv7hf" },
 { ARCHITECTURE_ARM, 7,                   ENDIANNESS_LITTLE, 0, "armv7l" },
 { ARCHITECTURE_ARM, 8 | ARCH_ARM_HARDFP, ENDIANNESS_LITTLE, 0, "armv8_32hf" },

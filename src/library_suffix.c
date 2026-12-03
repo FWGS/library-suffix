@@ -81,6 +81,8 @@ const char *Q_PlatformStringByID( const int platform )
 		return "psp";
 	case PLATFORM_PS4:
 		return "ps4";
+	case PLATFORM_3DS:
+		return "3ds";
 	}
 
 	return "unknown";
@@ -144,11 +146,11 @@ const char *Q_ArchitectureStringByID( int arch, unsigned int abi, int endianness
 			case 7:
 				return hardfp ? "armv7hf" : "armv7l";
 			case 6:
-				return "armv6l";
+				return hardfp ? "armv6hf" : "armv6l";
 			case 5:
-				return "armv5l";
+				return hardfp ? "armv5hf" : "armv5l";
 			case 4:
-				return "armv4l";
+				return hardfp ? "armv4hf" : "armv4l";
 			}
 		}
 		break;
